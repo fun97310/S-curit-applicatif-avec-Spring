@@ -2,6 +2,7 @@ package com.example.secutraining.controllers;
 
 import java.util.List;
 
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -21,12 +22,15 @@ public class DemoController {
         this.demoRepository = demoRepository;
     }
 
+    
     @GetMapping("")
+    @PreAuthorize("hasAnyRole('ROLE_USER', 'ROLE_ADMIN')")
     public List<DemoEntity> getAll() {
         return this.demoRepository.findAll();
     }
 
     @PostMapping("")
+    @PreAuthorize("hasRole('ROLE_ADMIN')")
     public DemoEntity createDemo(@RequestBody DemoEntity entity) {
         return this.demoRepository.save(entity);
     }
